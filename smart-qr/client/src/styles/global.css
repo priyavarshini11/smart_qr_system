@@ -1,0 +1,122 @@
+/* global.css - Glassmorphism Design System */
+
+:root {
+  /* Light Theme Variables */
+  --bg-primary: #e2e8f0; /* Slightly darker base to show glass effect */
+  --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+  --bg-glass: rgba(255, 255, 255, 0.6);
+  --border-glass: rgba(255, 255, 255, 0.8);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-color: #3b82f6;
+  
+  /* Department Nude/Pastel Tones (Translucent) */
+  --color-cse: rgba(224, 242, 254, 0.7); /* Soft Blue */
+  --color-ece: rgba(255, 237, 213, 0.7); /* Gentle Peach */
+  --color-ai: rgba(220, 252, 231, 0.7); /* Pastel Green */
+  --color-ds: rgba(243, 232, 255, 0.7); /* Soft Purple */
+  --color-civil: rgba(254, 240, 138, 0.7); /* Pale Yellow */
+  --color-mech: rgba(255, 237, 213, 0.7); /* Soft Orange */
+  --color-cyber: rgba(241, 245, 249, 0.7); /* Slate Gray */
+  
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  --radius-lg: 1rem;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #020617;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --bg-glass: rgba(30, 41, 59, 0.5);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --accent-color: #60a5fa;
+
+  /* Darken pastels slightly for dark mode contrast */
+  --color-cse: rgba(12, 74, 110, 0.6); 
+  --color-ece: rgba(124, 45, 18, 0.6); 
+  --color-ai: rgba(6, 78, 59, 0.6);
+  --color-ds: rgba(88, 28, 135, 0.6);
+  --color-civil: rgba(113, 63, 18, 0.6);
+  --color-mech: rgba(124, 45, 18, 0.6);
+  --color-cyber: rgba(15, 23, 42, 0.6);
+  
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  transition: background 0.5s ease, color 0.5s ease;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Fluid Responsiveness using Grid */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile First: 1 column vertical stack */
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* Laptop/Desktop Expansion */
+@media (min-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    padding: 2rem 0;
+  }
+}
+
+/* Glassmorphism Card Style */
+.card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-glass);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* For elements sitting on top of glass */
+input, select, textarea {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-primary) !important;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-color) !important;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
